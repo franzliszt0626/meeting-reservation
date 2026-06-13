@@ -1,0 +1,424 @@
+:root {
+  --canvas: #f4f5f7;
+  --surface: #ffffff;
+  --ink: #15161b;
+  --muted: #71747e;
+  --line: #e7e9ed;
+  --accent: #2c5ce5;
+  --accent-ink: #1e40c0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ============ 登录页 ============ */
+.login {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  height: 100vh;
+  background: var(--surface);
+}
+
+/* 品牌侧：深色面板 + 缓慢呼吸的渐变 + 时间×房间网格（贴合预定语义的标志元素）*/
+.login__brand {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(120% 120% at 0% 0%, #21307a 0%, #141a3c 55%, #0c1030 100%);
+  color: #fff;
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.login__aurora {
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(40% 40% at 25% 30%, rgba(80, 120, 255, 0.55), transparent 70%),
+    radial-gradient(35% 35% at 80% 70%, rgba(60, 200, 220, 0.35), transparent 70%);
+  filter: blur(10px);
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(4%, 3%, 0) scale(1.12);
+  }
+}
+
+/* 网格幕布：每个格子 = 一间会议室的一个时段，少数格子被"点亮"为已预定 */
+.login__grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(14, 1fr);
+  gap: 1px;
+  opacity: 0.16;
+  mask-image: linear-gradient(160deg, #000 25%, transparent 85%);
+}
+
+.login__grid i {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 2px;
+}
+
+.login__grid i.on {
+  background: rgba(140, 175, 255, 0.85);
+  border-color: transparent;
+  animation: blink 6s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.login__brandTop,
+.login__brandBottom {
+  position: relative;
+  z-index: 2;
+}
+
+.login__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  font-size: 15px;
+}
+
+.login__mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(140deg, #6e8cff, #2c5ce5);
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  box-shadow: 0 6px 18px rgba(44, 92, 229, 0.45);
+}
+
+.login__headline {
+  font-size: 44px;
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  margin: 0 0 18px;
+}
+
+.login__sub {
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.74);
+  max-width: 30ch;
+  margin: 0;
+}
+
+.login__meta {
+  display: flex;
+  gap: 28px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.login__meta b {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.4px;
+}
+
+/* 表单侧 */
+.login__form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+}
+
+.login__panel {
+  width: 100%;
+  max-width: 392px;
+}
+
+.login__title {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  margin: 0 0 6px;
+}
+
+.login__hint {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 30px;
+}
+
+/* 角色切换：分段控件 */
+.role-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  background: #f1f2f5;
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+
+.role-seg button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  height: 42px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.role-seg button.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(20, 22, 31, 0.1);
+}
+
+.login__demo {
+  margin-top: 18px;
+  font-size: 12.5px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.7;
+}
+
+/* ============ 应用外壳 ============ */
+.shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 248px 1fr;
+}
+
+.sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 22px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.sidebar__mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(140deg, #6e8cff, #2c5ce5);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 14px;
+}
+
+.sidebar__role {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  padding: 0 12px 8px;
+  text-transform: uppercase;
+}
+
+.sidebar__foot {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.sidebar__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #eef1fe;
+  color: var(--accent-ink);
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.sidebar__who {
+  line-height: 1.3;
+  min-width: 0;
+}
+
+.sidebar__who b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sidebar__who span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  height: 64px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: saturate(180%) blur(12px);
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topbar__title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.topbar__sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.content {
+  padding: 32px;
+  flex: 1;
+}
+
+.page-head {
+  margin-bottom: 22px;
+}
+
+.page-head h1 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  margin: 0 0 5px;
+}
+
+.page-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.surface-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 8px 8px 0;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 14px 16px;
+  flex-wrap: wrap;
+}
+
+.toolbar .spacer {
+  flex: 1;
+}
+
+.mock-pill {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 50;
+  background: #15161b;
+  color: #fff;
+  font-size: 12px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  opacity: 0.82;
+  letter-spacing: 0.2px;
+}
+
+@media (max-width: 920px) {
+  .login {
+    grid-template-columns: 1fr;
+  }
+  .login__brand {
+    display: none;
+  }
+  .shell {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+  }
+  .sidebar__foot {
+    margin-top: 0;
+    border-top: none;
+    border-left: 1px solid var(--line);
+    padding: 0 0 0 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login__aurora,
+  .login__grid i.on {
+    animation: none;
+  }
+}

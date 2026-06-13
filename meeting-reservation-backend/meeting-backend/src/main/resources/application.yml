@@ -1,0 +1,27 @@
+server:
+  port: 8080
+  servlet:
+    # 前端 baseURL 为 /api（vite 代理到此），故应用统一挂在 /api 下
+    context-path: /api
+
+spring:
+  application:
+    name: meeting-reservation
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/meeting_reservation?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+
+mybatis-plus:
+  configuration:
+    # 下划线列名 ↔ 驼峰字段（start_available_time ↔ startAvailableTime）
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+      logic-not-delete-value: 0
+
+logging:
+  level:
+    com.hfut.meeting: debug
